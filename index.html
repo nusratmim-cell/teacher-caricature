@@ -81,6 +81,11 @@ h1.title{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-heig
   font-family:var(--ui);color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 
+/* ---------- SUMMARY (stats + links + how-to) ---------- */
+.summary{background:var(--ground)}
+.summary .wrap{padding-block:22px}
+.summary .stats{margin-top:0}
+
 /* ---------- CONTEXT: what we're building ---------- */
 .context{border-top:1px solid var(--line);
   background:linear-gradient(180deg,#2a1d6e 0%,#3a2a86 100%);color:#fff}
@@ -190,7 +195,28 @@ footer{color:var(--ink-3);font-size:12.5px;padding:26px 0 40px;border-top:1px so
   <span class="eyebrow"><b>SHIKHO</b> · YEAR-END WRAP</span>
   <h1 class="title">Teacher Wrap — Revision Board</h1>
   <p class="lede">Every teacher's card has three pieces: a <b>caricature</b>, a comic <b>title</b> and a <b>quote bubble</b>. Teachers reviewed them and sent feedback. This board turns that feedback into a clear, per-teacher checklist so the illustration &amp; design team knows exactly what to change — and what's already approved.</p>
+ </div>
+</div>
 
+<div class="context">
+ <div class="wrap">
+  <div class="phone"><img src="assets/final-screen.png" alt="Final wrap screen: stage with curtains, teacher name, comic title, quote bubble and caricature"></div>
+  <div class="ctx">
+   <div class="ceyebrow">What we're building</div>
+   <h2>The three pieces land here — the student's wrap screen</h2>
+   <p>In the wrap, each student gets a stage-reveal screen for the teacher whose class they attended the most. The <b>caricature</b>, the comic <b>title</b> and the <b>quote bubble</b> you fix on the cards below are composed together into this one screen — so the look, crop and style of each piece has to work in this layout.</p>
+   <div class="map">
+    <span class="mchip"><span class="em">⭐</span> Title → the starburst</span>
+    <span class="mchip"><span class="em">💬</span> Quote → the speech bubble</span>
+    <span class="mchip"><span class="em">🎨</span> Caricature → the figure on stage</span>
+   </div>
+   <a class="proto" id="protolink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>Open the live prototype</a>
+  </div>
+ </div>
+</div>
+
+<div class="summary">
+ <div class="wrap">
   <div class="stats" id="stats"></div>
   <div class="breakdown" id="breakdown"></div>
 
@@ -215,23 +241,6 @@ footer{color:var(--ink-3);font-size:12.5px;padding:26px 0 40px;border-top:1px so
     <span class="pill ok">✓ APPROVED</span>
     <span class="pill none"><span class="dot"></span>AWAITING FEEDBACK</span>
    </div>
-  </div>
- </div>
-</div>
-
-<div class="context">
- <div class="wrap">
-  <div class="phone"><img src="assets/final-screen.png" alt="Final wrap screen: stage with curtains, teacher name, comic title, quote bubble and caricature"></div>
-  <div class="ctx">
-   <div class="ceyebrow">What we're building</div>
-   <h2>The three pieces land here — the student's wrap screen</h2>
-   <p>Every student opens a stage-reveal screen for their most-attended teacher. The <b>caricature</b>, the comic <b>title</b> and the <b>quote bubble</b> you see on each card below are composed together into this one screen — so the look, crop and style of each piece has to work in this layout.</p>
-   <div class="map">
-    <span class="mchip"><span class="em">⭐</span> Title → the starburst</span>
-    <span class="mchip"><span class="em">💬</span> Quote → the speech bubble</span>
-    <span class="mchip"><span class="em">🎨</span> Caricature → the figure on stage</span>
-   </div>
-   <a class="proto" id="protolink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>Open the live prototype</a>
   </div>
  </div>
 </div>
