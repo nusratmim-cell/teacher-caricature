@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}*{box-sizing:border-box}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Teacher Wrap Revision Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a pop-comic revision board on an off-white ground. Shikho navy + magenta brand,
+   with the deck's own comic yellow/red used only on in-art chrome. */
+:root{
+  color-scheme: light;
+  --ground:#F4F2EC; --paper:#FFFFFF; --sunken:#F1EEE6;
+  --ink:#1A1A2E; --ink-2:#4B5060; --ink-3:#8A8E9C;
+  --line:#E4E0D6; --line-2:#EEEBE2;
+  --navy:#354894; --navy-soft:#ECEEF8; --magenta:#C2257F; --magenta-soft:#FBEAF3;
+  --yellow:#FFD52E; --red:#E3262D;
+  --ok:#2C7A4B; --ok-bg:#E4F1E9; --warn:#9A6A06; --warn-bg:#FAEFD3;
+  --update:#B8304B; --update-bg:#FBE6EB;
+  --disp:"Baloo Da 2", system-ui, sans-serif;
+  --ui:"Inter", system-ui, sans-serif;
+  --bn:"Baloo Da 2","Noto Sans Bengali", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--ui);line-height:1.5;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:1180px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:0;}
+a{color:var(--navy)}
+h1,h2,h3{text-wrap:balance;margin:0}
+
+/* ---------- HERO ---------- */
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 30px);padding-bottom:26px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(53,72,148,.07), transparent 42%),
+    radial-gradient(circle at 92% 8%, rgba(194,37,127,.08), transparent 40%);}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(var(--line) 1.1px, transparent 1.6px);background-size:16px 16px;
+  -webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%);}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);
+  background:var(--magenta-soft);border:1px solid #F2D6E6;padding:5px 11px;border-radius:999px}
+.eyebrow b{color:var(--navy)}
+h1.title{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-height:1.02;
+  font-size:clamp(30px,6.2vw,52px);margin:14px 0 8px}
+.lede{max-width:66ch;color:var(--ink-2);font-size:clamp(15px,1.6vw,17px)}
+.lede b{color:var(--ink)}
+
+/* stat strip */
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+  min-width:120px;box-shadow:0 1px 0 rgba(26,26,46,.03)}
+.stat .n{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:5px;text-transform:uppercase;letter-spacing:.04em}
+.stat.red .n{color:var(--update)} .stat.navy .n{color:var(--navy)}
+.stat.green .n{color:var(--ok)} .stat.amber .n{color:var(--warn)}
+.breakdown{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-2);font-size:13.5px}
+.breakdown span b{font-family:var(--disp);font-weight:700;color:var(--ink);font-size:15px}
+
+.drivebar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.drive{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:13.5px;
+  background:var(--navy);color:#fff;padding:9px 15px;border-radius:11px;border:1px solid #2a3a7a}
+.drive.alt{background:var(--paper);color:var(--navy);border:1px solid var(--line)}
+.drive svg{width:16px;height:16px;flex:none}
+
+/* how-to */
+.howto{margin-top:20px;background:var(--navy-soft);border:1px solid #DBE0F3;border-left:4px solid var(--navy);
+  border-radius:12px;padding:14px 16px;display:grid;gap:9px}
+.howto h3{font-family:var(--disp);font-size:16px;font-weight:700}
+.howto ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:13.5px;display:grid;gap:5px}
+.howto code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;
+  font-family:var(--ui);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+
+/* ---------- STICKY FILTER ---------- */
+.filterbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(244,242,236,.93);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:24px}
+.filterbar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:11px;align-items:center}
+.fbtn{font-family:var(--ui);font-weight:600;font-size:13px;cursor:pointer;border-radius:999px;
+  padding:7px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);display:inline-flex;gap:7px;align-items:center}
+.fbtn .c{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-3)}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fbtn[aria-pressed="true"] .c{color:rgba(255,255,255,.7)}
+.fbtn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* ---------- PILLS ---------- */
+.pill{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:11.5px;
+  padding:3px 9px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-bg)}
+.pill.update{color:var(--update);background:var(--update-bg)}
+.pill.none{color:var(--warn);background:var(--warn-bg)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+
+/* ---------- GRID + CARD ---------- */
+.board{padding-top:22px;padding-bottom:60px}
+.secth{display:flex;align-items:baseline;gap:10px;margin:8px 0 14px}
+.secth h2{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.01em}
+.secth .sub{color:var(--ink-3);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(26,26,46,.04)}
+.card.need{border-color:#F0CFD8}
+.card.awaiting{border-color:#EAD9AE}
+
+.chead{display:flex;gap:13px;padding:14px 15px;align-items:flex-start;border-bottom:1px solid var(--line-2)}
+.face{width:76px;height:76px;border-radius:14px;flex:none;object-fit:cover;object-position:50% 22%;
+  background:#111;border:2px solid var(--line)}
+.card.need .face{border-color:var(--update);box-shadow:0 0 0 3px var(--update-bg)}
+.card.ok .face{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+.chead .meta{min-width:0;flex:1}
+.sl{font-family:var(--disp);font-weight:700;font-size:11px;color:var(--ink-3);letter-spacing:.05em}
+.name{font-family:var(--disp);font-weight:700;font-size:18.5px;line-height:1.1;margin:1px 0 2px}
+.subj{font-family:var(--bn);font-size:13px;color:var(--navy);font-weight:600}
+.nick{font-family:var(--bn);font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.ovr{margin-top:7px}
+
+.rows{display:flex;flex-direction:column}
+.row{padding:11px 15px;border-top:1px solid var(--line-2);display:grid;grid-template-columns:1fr auto;
+  gap:6px 10px;align-items:start}
+.row:first-child{border-top:none}
+.row.u{background:linear-gradient(0deg,var(--update-bg),transparent 60%)}
+.rlabel{font-family:var(--ui);font-weight:700;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);display:flex;align-items:center;gap:7px}
+.rlabel .em{font-size:13px}
+.rbody{grid-column:1/-1;display:grid;gap:9px}
+.action{font-size:13px;color:var(--ink-2);line-height:1.48}
+.thumb{border:1px solid var(--line);border-radius:9px;background:var(--sunken);padding:7px;max-width:188px}
+.thumb img{display:block;width:100%;height:auto;border-radius:4px}
+.thumb .tcap{font-size:10px;color:var(--ink-3);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 5px}
+
+.change{display:grid;gap:7px;background:var(--sunken);border:1px dashed var(--line);border-radius:10px;padding:10px}
+.chblk{display:grid;gap:3px}
+.chk{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.chk.old{color:var(--ink-3)} .chk.new{color:var(--update)}
+.old-t{font-family:var(--bn);font-size:13.5px;color:var(--ink-3);text-decoration:line-through;text-decoration-color:#C9A7B0}
+.new-t{font-family:var(--bn);font-size:15.5px;color:var(--ink);font-weight:600;white-space:pre-line;
+  background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 9px}
+.arrow{color:var(--update);font-weight:800;font-size:12px}
+.refbtn{justify-self:start;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600;
+  font-size:12.5px;color:#fff;background:var(--magenta);padding:7px 12px;border-radius:9px}
+.refbtn svg{width:14px;height:14px}
+.remark{margin:0 15px 14px;background:var(--warn-bg);border:1px solid #EAD9AE;border-radius:10px;
+  padding:9px 12px;font-size:12.5px;color:#7a5405;display:flex;gap:8px}
+.remark b{color:#5f4104}
+.cardlinks{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding:11px 15px;border-top:1px solid var(--line-2);
+  background:var(--sunken)}
+.clink{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:12px;
+  color:var(--navy);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.clink svg{width:13px;height:13px;flex:none;opacity:.8}
+.clink.off{color:var(--ink-3);background:transparent;border-style:dashed;pointer-events:none}
+.hidden{display:none!important}
+.empty{color:var(--ink-3);font-size:14px;padding:30px 0}
+footer{color:var(--ink-3);font-size:12.5px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.face{width:64px;height:64px}}
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+ <div class="wrap">
+  <span class="eyebrow"><b>SHIKHO</b> · YEAR-END WRAP</span>
+  <h1 class="title">Teacher Wrap — Revision Board</h1>
+  <p class="lede">Every teacher's card has three pieces: a <b>caricature</b>, a comic <b>title</b> and a <b>quote bubble</b>. Teachers reviewed them and sent feedback. This board turns that feedback into a clear, per-teacher checklist so the illustration &amp; design team knows exactly what to change — and what's already approved.</p>
+
+  <div class="stats" id="stats"></div>
+  <div class="breakdown" id="breakdown"></div>
+
+  <div class="drivebar">
+   <a class="drive" id="sheetlink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v18H4z"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Feedback sheet (source)</a>
+   <a class="drive alt" id="cardslink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M4 15l4-4 4 4 3-3 5 5"/><circle cx="9" cy="9" r="1.5"/></svg>Assets we shared — all</a>
+   <a class="drive alt" id="rawlink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h5l2-2h8a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="3"/></svg>Photoshoot drive — all</a>
+  </div>
+
+  <div class="howto">
+   <h3>How to use this board</h3>
+   <ol>
+    <li>Filter to a job type with the sticky bar below — <code>Illustration</code>, <code>Title</code> or <code>Quote</code>.</li>
+    <li>On each card, a <span class="pill update"><span class="dot"></span>REDO</span> piece needs work; <span class="pill ok">✓ OK</span> is approved — <b>don't touch approved pieces</b>.</li>
+    <li>For text changes, keep the <b>exact</b> new wording shown (punctuation, line breaks and emoji included). Match the comic style of the existing pieces.</li>
+    <li>Each card links to <b>that teacher's own photoshoot folder</b> and the <b>asset we shared &amp; got feedback on</b> — open those for reference while redrawing.</li>
+    <li><b>Mushfika</b> needs a title &amp; quote built from scratch; <b>Shaown</b> is blocked pending teacher detail; <b>Sazzad</b> has no feedback yet.</li>
+   </ol>
+   <div class="legend">
+    <span class="pill update"><span class="dot"></span>NEEDS REDO</span>
+    <span class="pill ok">✓ APPROVED</span>
+    <span class="pill none"><span class="dot"></span>AWAITING FEEDBACK</span>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="filterbar">
+ <div class="wrap" id="filters"></div>
+</div>
+
+<div class="board">
+ <div class="wrap">
+  <div id="sections"></div>
+  <p class="empty hidden" id="empty">No cards match this filter.</p>
+ </div>
+</div>
+
+<div class="wrap"><footer>Built from <b>“Year End Wrap – Teacher Deck Feedback”</b> + the teacher-cards asset set. 28 teachers · generated for the Shikho production team. New text is reproduced verbatim from the teacher feedback.</footer></div>
+
+<script id="data" type="application/json">{"cards": [{"slug": "masud-javed-jimi", "name": "Masud Javed Jimi", "subject": "পদার্থবিজ্ঞান · Physics", "nick": "JJ ভাই", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1ROYa-uxOHb_K0kLgG6Cl2ToIM-KIL2vr", "card": "https://drive.google.com/drive/folders/1z8v3rHkCOaJPUKjuxENNP0tOFkhHCBmX", "illu": {"status": "update", "action": "Change the caricature. Teacher shared two sample images (both from Shikho Universe) — it can also be a different image, not only those two.", "old": "", "new": "", "ref_label": "Teacher sample photos", "ref_url": "https://drive.google.com/drive/folders/1Q5wr0O356Dv1jPAy4OJGGIo5xP4RSkw8?usp=drive_link"}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Replace the quote.", "old": "বাচ্চালোগ!! Love you ALL, my Dear Kiddos", "new": "Love you ALL, my Dear Kiddos.. may Allah bless us All", "ref_label": "", "ref_url": ""}}, {"slug": "mohammad-emaz-uddin", "name": "Mohammad Emaz Uddin", "subject": "পদার্থবিজ্ঞান · Physics", "nick": "পদার্থ বাবু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1z6BrXiCWkQ2TJbKqIaVDIrBzK0Jy6sYR", "card": "https://drive.google.com/drive/folders/1OKlzCqNvtydlfxUykQM2rSab5NRcgLIy", "illu": {"status": "update", "action": "Face has become a bit too big and long, and the body a bit too thin. Balance the two if possible. If it can't be done, teacher says no problem.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Try something a little different. The red font/style on the yellow background looks out of place and not smooth. Adjust the colours if possible.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "shaown-reza", "name": "Shaown Reza", "subject": "রসায়ন · Chemistry", "nick": "Boss of Chemistry", "remark": "Blocker: need specifics from the teacher before redraw.", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1uMa8P8VFlunSNRpKWZ9Ke5b51-HSm3Iu", "card": "https://drive.google.com/drive/folders/1VmApeDqikpt-gvmj4bDcvUL0uTpjoIL_", "illu": {"status": "update", "action": "Caricature needs to be redone. Teacher only said “This is not right!” — ASK THE TEACHER what exactly to change before redrawing.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "sourav-saha", "name": "Sourav Saha", "subject": "গণিত · Math", "nick": "SV", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/12XccXVi_UlNpmKdJ4dIfhGtto7Ny3euA", "card": "https://drive.google.com/drive/folders/1vkyZsWCKGecTQmHGDhkgeNEEW0GZkud5", "illu": {"status": "update", "action": "Everything is fine. It would be better if the cartoon looked a little nicer / cleaner.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-abu-nayeem", "name": "Md. Abu Nayeem", "subject": "গণিত · Math", "nick": "চাচ্চু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1kuL9gnQjGo8-ubT8M8wVm-s1_tY0iWzl", "card": "https://drive.google.com/drive/folders/1poEb5Z5U4-8mw-0etHcAPbnaM8yb1CBp", "illu": {"status": "update", "action": "The caricature looks like Touhid sir (Dr. Mohammad Bin Touhid), not him. Redraw so it looks like Abu Nayeem.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Shorten the quote.", "old": "চাচ্চু, তুমি প্রতিদিনের কাজ প্রতিদিন শেষ করো, দেখবে তোমার লাইফ সেট!", "new": "প্রতিদিনের কাজ প্রতিদিন শেষ", "ref_label": "", "ref_url": ""}}, {"slug": "adnan-shahed-arnob", "name": "Adnan Shahed Arnob", "subject": "গণিত · Math", "nick": "#ABC! ভাইয়া!", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1LztV-s2_nC29sdiqS3veM4b2bPXeUVYn", "card": "https://drive.google.com/drive/folders/1xvQevbV2LRD_b7ZLCUBMetWOszIktkTR", "illu": {"status": "update", "action": "Add a smartwatch with a WHITE strap on his wrist. Nothing else changes.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "dr-tanzim-ahmed-ontor", "name": "Dr. Tanzim Ahmed Ontor", "subject": "জীববিজ্ঞান · Biology", "nick": "Fearless Leader", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1xbkDUnjeQSmBK9mdh7GYu9g_qug-Icw0", "card": "https://drive.google.com/drive/folders/12GsBslkXMcxu3ECN3ONzuGSxV-vP5DWK", "illu": {"status": "update", "action": "Redraw the caricature using the image the teacher shared.", "old": "", "new": "", "ref_label": "Teacher reference image", "ref_url": "https://drive.google.com/file/d/1NPox37r-5k5n-841duWKk6k-0hCNZzbc/view?usp=drive_link"}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Replace the quote.", "old": "My Dear Fearless Fighter, Start like a champion, finish like a winner.", "new": "My dear fearless fighters,\nLet’s finish like a winner", "ref_label": "", "ref_url": ""}}, {"slug": "dr-mohammad-bin-touhid", "name": "Dr. Mohammad Bin Touhid", "subject": "জীববিজ্ঞান · Biology", "nick": "Bio king", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1XM4j3lK1PIb507y-PCTPT1gsYWJBN-BV", "card": "https://drive.google.com/drive/folders/1ZSXC4eiA6CEcIHXEY_xCGt-ynBfnh_Gb", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Teacher doesn’t like “Bio king”. Change the title.", "old": "Bio king", "new": "The Big Brain Theory  (or just “The Big Brain”)", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "diba-chowdhury", "name": "Diba Chowdhury", "subject": "ইংরেজী · English", "nick": "Pookie Apu", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1XgDz3K4D5U0Pz0-Glxv-djRgGUS7Jehr", "card": "https://drive.google.com/drive/folders/1ykmV78fxZ1dxt8C4XcbkTrFPiq50yfk0", "illu": {"status": "update", "action": "The caricature doesn’t look like her. She also wears sleeves on her arms — add sleeves.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Add a bow 🎀 behind the title. Teacher says the current one looks very common.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Add an exclamation mark at the end.", "old": "English অনেক Cute", "new": "English অনেক Cute! 💜", "ref_label": "", "ref_url": ""}}, {"slug": "ahnaf-amir-aunabil", "name": "Ahnaf Amir Aunabil", "subject": "ইংরেজী · English", "nick": "The English Magician", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1iQ51zm6JVXbIeRjo7Yr-ZBI0r6dvDK48", "card": "https://drive.google.com/drive/folders/1TIHLVUsk2ApnnuLJFh0UfH2HQeOY-6fc", "illu": {"status": "update", "action": "Make the caricature slimmer. The face looks like a Fazli mango — slim the face down a bit.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "hironmoy-bowali", "name": "Hironmoy Bowali", "subject": "বাংলা · Bangla", "nick": "হিরণ্ময় দাদা", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1F9n7ZaETgDXbtMFV2a4CkedB5HVXSB9X", "card": "https://drive.google.com/drive/folders/1uD2-j0KKp-x20zeZL0Qy8M0ZLvVTFPb_", "illu": {"status": "update", "action": "Hironmoy Dada can’t be recognised — it looks like someone else. The face needs more changes.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Change the title.", "old": "হিরণ্ময় দাদা", "new": "বাংলা বিশারদ", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Same words, but start a new line after “ছন্দে” and add “।” at the end.", "old": "সহজ কথায়, সহজ ছন্দে বাংলা শেখো আনন্দে", "new": "সহজ কথায়, সহজ ছন্দে\nবাংলা শেখো আনন্দে।", "ref_label": "", "ref_url": ""}}, {"slug": "sajib-sikder", "name": "Sajib Sikder", "subject": "বাংলা · Bangla", "nick": "শিকদার সাহেব", "remark": "The spelling fix is on the TITLE, not the quote.", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1tJXj26xuyYwR0NtheKmVtoFg27fBvMP_", "card": "https://drive.google.com/drive/folders/1rbBBpm2KdCN9EyefUpjsYlc2uy8eLsbk", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Fix the spelling in the title.", "old": "শিকদার সাহেব", "new": "সিকদার সাহেব", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "kamrul-hasan-shahedin", "name": "Kamrul Hasan Shahedin", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "সরল কথক শাহিদিন", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1c8FUyoYsBJ_wnmS1MBCDxIYO1jK0ZREd", "card": "https://drive.google.com/drive/folders/1Y8RFyd209M3wB35GDBVVuSkRtfXXW0KN", "illu": {"status": "update", "action": "Teacher called it a terrible picture — he is drawn too fat. Make him slimmer.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "raihan-a-r-khan", "name": "Raihan A. R Khan", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "গুরু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/13_rfi69-qjKZH3e2kAAczR8vPbPB7f_m", "card": "https://drive.google.com/drive/folders/1jUebResxGHl8FeNyprbfN4cI0WwhGQX3", "illu": {"status": "update", "action": "Make him a little slimmer and add one BLACK smartwatch on his wrist.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-sayedur-rahman", "name": "Md. Sayedur Rahman", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "সিভিক্স মাস্টার সাইদুর", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1UuUKSvpMQTwOAtIZlvepkVZ7BPzAnYD-", "card": "https://drive.google.com/drive/folders/1nKIwOUR25eG8UDUtGmjOugFsUa8-p9V1", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Use “বস” instead of “মাস্টার” if possible.", "old": "সিভিক্স মাস্টার সাইদুর", "new": "সিভিক্স বস সাইদুর", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "tasmia-ferdous-tithlee", "name": "Tasmia Ferdous Tithlee", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "লজিক্যাল কুইন", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1HXIpGEhZ5quJa2B0YkRp5hoIWu4KNNNL", "card": "https://drive.google.com/drive/folders/1Jfer_TqAF_ZegtWzTG8KcgOmfeNejkUT", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Replace the quote.", "old": "যুক্তি যখন সহজ ভাষায় কথা বলে", "new": "যার যুক্তি যত জোরালো, বছরের শেষে তার ‘এক্সকিউজ’ ততই নিখুঁত!", "ref_label": "", "ref_url": ""}}, {"slug": "mushfika-alam-moumita", "name": "Mushfika Alam Moumita", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "—", "remark": "Only the illustration exists in her card folder — title & quote to be produced from scratch.", "hasTitle": false, "hasQuote": false, "photo": "https://drive.google.com/drive/folders/1ec9BPilTd7tLDB8nRmf56FAAiS6KlUD0", "card": "https://drive.google.com/drive/folders/1yC7oSjcfAbK0pdybTUhVqD3FyCpDcxfa", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Title not made yet. Create it.", "old": "", "new": "মৌমিতা আপু", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Quote not made yet. Create it.", "old": "", "new": "গল্পে, গানে ও ছন্দে সমাজ ও বিশ্বকে চিনি।", "ref_label": "", "ref_url": ""}}, {"slug": "md-sazzad-hossain", "name": "MD. Sazzad Hossain", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "সমাজবিজ্ঞানের জাদুকর", "remark": "No feedback received yet — this teacher was not on the review sheet. Confirm status with the teacher.", "hasTitle": true, "hasQuote": true, "photo": "", "card": "https://drive.google.com/drive/folders/19jaLoQq0zx41ZqAiI4yIDirEwUMZ9v7j", "illu": {"status": "none", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "none", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "none", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "shariful-islam-shuvo", "name": "Shariful Islam Shuvo", "subject": "পদার্থবিজ্ঞান · Physics", "nick": "Magician of Physics", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1qcu5oQgRpLEGQel1pen77gTsZ3vXpSuH", "card": "https://drive.google.com/drive/folders/19OMaAFFtQNcIrazO5ic79uXBIMn4mtT_", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "shakhawat-hossain-shovon", "name": "Shakhawat Hossain Shovon", "subject": "রসায়ন · Chemistry", "nick": "ছোট্ট দাদু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1qrBDLFm8pojE_vrWA1zko2wxmxN8vRII", "card": "https://drive.google.com/drive/folders/19jVeh541Qb6t1W3CJVV_mSC-8Zo7toyB", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-sabbir-hossain-shisir", "name": "Md. Sabbir Hossain Shisir", "subject": "রসায়ন · Chemistry", "nick": "তান্ত্রিক", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1ZAW9Riiw2uQCmbBtxLTbOExnqu_G3Cd7", "card": "https://drive.google.com/drive/folders/1nd8qB0OxEWklsE8Zm1BufoMoUP4RsqVS", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-enamul-islam-rehan", "name": "Md. Enamul Islam Rehan", "subject": "গণিত · Math", "nick": "তাল ভাইয়া", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1x4V5xtJXP7wnFpZqB5s9mFM-qUitd4TB", "card": "https://drive.google.com/drive/folders/1fzbwTreKu8bcEyoP0nCswzL8x1huru1w", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-iqbal-hossain-imon", "name": "Md. Iqbal Hossain Imon", "subject": "গণিত · Math", "nick": "দাদু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1ksM1gLyXa_7bfExl-xMrDqBM-Prezw-b", "card": "https://drive.google.com/drive/folders/1--iDW48y9u4x1H9cXLm-VqL1EgCWiIPT", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "dr-mushfique-sadid-prappo", "name": "Dr. Mushfique Sadid Prappo", "subject": "জীববিজ্ঞান · Biology", "nick": "Science Buddy", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1RC6meMo6NqkxYD1fbDUp8TbPD3_cINdN", "card": "https://drive.google.com/drive/folders/1XyYnfJU-Ejfvrebeh29f4AaK0zRgsV90", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "tashrick-nihal-yusha", "name": "Tashrick Nihal Yusha", "subject": "জীববিজ্ঞান · Biology", "nick": "Yusha Explains!", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/14dpMi6ztgcxnhRKiAQIVsR3POz0KRvo8", "card": "https://drive.google.com/drive/folders/1jUrQrWPpcxxDj106BbX7P3fQJG9GeePd", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-ruman-khandoker", "name": "Md. Ruman Khandoker", "subject": "তথ্য ও যোগাযোগ প্রযুক্তি · ICT", "nick": "ICT Boss", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1UqKqueSo7yNNr4mde8Flt2qjOxSuva86", "card": "https://drive.google.com/drive/folders/1rGDNLXJ0hS-qnkSu4UJlBDwYJVuq9TRU", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "nazmul-arefin", "name": "Nazmul Arefin", "subject": "ইংরেজী · English", "nick": "The English Maestro", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1GaLi1y7NmlML_hcDO1I4Ah-aTiSzufz_", "card": "https://drive.google.com/drive/folders/1t_YXcFN3VD8LoCRHtaTo2a-E70iUSMyB", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "mobin-mozumder", "name": "Mobin Mozumder", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "কনসেপ্ট কিং মবিন", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1SbU4RrYDZbsfsWJCnrh72ATSDk73rAn9", "card": "https://drive.google.com/drive/folders/14SB7x-bG8jlac0_FC99Cty5LmubgiKbD", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}], "counts": {"total": 28, "need": 17, "good": 10, "awaiting": 1, "illu": 12, "title": 7, "quote": 7}, "links": {"raw": "https://drive.google.com/drive/folders/1Uif6qutCO-hlZtDFx5WW-8IOV_vjk6sX?usp=sharing", "sample": "https://drive.google.com/drive/folders/1Q5wr0O356Dv1jPAy4OJGGIo5xP4RSkw8?usp=drive_link", "cards": "https://drive.google.com/drive/folders/1nlFO0WfHxHpVuYsXsDDxRWv-KpD-x25V?usp=sharing", "sheet": "https://docs.google.com/spreadsheets/d/1pml7fH0Y7DCRGej8XSJ4LMA-68nfG29QChyGxcn7KZw/edit?gid=1001#gid=1001"}}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const C = D.counts, L = D.links;
+document.getElementById('rawlink').href = L.raw;
+document.getElementById('cardslink').href = L.cards;
+document.getElementById('sheetlink').href = L.sheet;
+
+const esc = s => (s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+document.getElementById('stats').innerHTML = [
+ ['navy',C.total,'teachers'],['red',C.need,'need revision'],
+ ['green',C.good,'approved'],['amber',C.awaiting,'awaiting feedback']
+].map(([c,n,l])=>`<div class="stat ${c}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+document.getElementById('breakdown').innerHTML =
+ `<span>Pieces to redo:</span>`+
+ [['🎨',C.illu,'illustrations'],['⭐',C.title,'titles'],['💬',C.quote,'quotes']]
+ .map(([e,n,l])=>`<span>${e} <b>${n}</b> ${l}</span>`).join('');
+
+const stOf = c => {
+  const s=[c.illu.status,c.title.status,c.quote.status];
+  if(s.every(x=>x==='none')) return 'awaiting';
+  if(s.some(x=>x==='update')) return 'need';
+  return 'ok';
+};
+const pieces = c => ['illu','title','quote'].filter(k=>c[k].status==='update');
+
+const FILTERS = [
+ ['all','All', c=>true],
+ ['need','Needs revision', c=>stOf(c)==='need'],
+ ['illu','🎨 Illustration', c=>c.illu.status==='update'],
+ ['title','⭐ Title', c=>c.title.status==='update'],
+ ['quote','💬 Quote', c=>c.quote.status==='update'],
+ ['ok','✓ Approved', c=>stOf(c)==='ok'],
+ ['awaiting','Awaiting', c=>stOf(c)==='awaiting'],
+];
+let active='need';
+
+const rlabelMap={illu:['🎨','Illustration'],title:['⭐','Title'],quote:['💬','Quote']};
+function pillFor(st){
+  if(st==='ok') return `<span class="pill ok">✓ OK</span>`;
+  if(st==='update') return `<span class="pill update"><span class="dot"></span>REDO</span>`;
+  return `<span class="pill none"><span class="dot"></span>—</span>`;
+}
+function changeBlock(el){
+  if(!el.old && !el.new) return '';
+  let h='<div class="change">';
+  if(el.old){h+=`<div class="chblk"><div class="chk old">Now</div><div class="old-t">${esc(el.old)}</div></div>`;}
+  if(el.new){h+=`<div class="chblk"><div class="chk new">${el.old?'Make it':'Create'}</div><div class="new-t">${esc(el.new)}</div></div>`;}
+  return h+'</div>';
+}
+function refBtn(el){
+  if(!el.ref_url) return '';
+  return `<a class="refbtn" target="_blank" rel="noopener" href="${esc(el.ref_url)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"/></svg>${esc(el.ref_label||'Reference')}</a>`;
+}
+function elRow(c,key){
+  const el=c[key]; const [em,lab]=rlabelMap[key];
+  const upd = el.status==='update';
+  const showThumb = (key==='title'&&c.hasTitle)||(key==='quote'&&c.hasQuote);
+  let body='';
+  if(upd){
+    body += `<div class="action">${esc(el.action)}</div>`;
+    if(showThumb) body += `<div class="thumb"><p class="tcap">Current — replace</p><img loading="lazy" src="img/${c.slug}/${key}.png" alt=""></div>`;
+    body += changeBlock(el);
+    body += refBtn(el);
+  } else if(el.status==='none'){
+    body += `<div class="action" style="color:var(--ink-3)">No feedback yet.</div>`;
+  } else {
+    body += `<div class="action" style="color:var(--ink-3)">Approved — no change.</div>`;
+  }
+  return `<div class="row ${upd?'u':''}">
+    <div class="rlabel"><span class="em">${em}</span>${lab}</div>
+    ${pillFor(el.status)}
+    <div class="rbody">${body}</div></div>`;
+}
+function cardHTML(c){
+  const st=stOf(c);
+  const ovr = st==='need'?`<span class="pill update"><span class="dot"></span>${pieces(c).length} piece${pieces(c).length>1?'s':''} to redo</span>`
+            : st==='awaiting'?`<span class="pill none"><span class="dot"></span>Awaiting feedback</span>`
+            : `<span class="pill ok">✓ All approved</span>`;
+  return `<div class="card ${st}" data-slug="${c.slug}">
+   <div class="chead">
+    <img class="face" loading="lazy" src="img/${c.slug}/teacher.png" alt="${esc(c.name)} caricature">
+    <div class="meta">
+     <div class="sl">${esc(c.subject.split('·')[1]?('· '+c.subject.split('·')[1].trim()):'')}</div>
+     <h3 class="name">${esc(c.name)}</h3>
+     <div class="subj">${esc(c.subject.split('·')[0].trim())}</div>
+     ${c.nick&&c.nick!=='—'?`<div class="nick">“${esc(c.nick)}”</div>`:''}
+     <div class="ovr">${ovr}</div>
+    </div>
+   </div>
+   <div class="rows">${elRow(c,'illu')}${elRow(c,'title')}${elRow(c,'quote')}</div>
+   ${c.remark?`<div class="remark"><span>⚠️</span><span>${esc(c.remark)}</span></div>`:''}
+   <div class="cardlinks">
+     ${c.photo?`<a class="clink" target="_blank" rel="noopener" href="${esc(c.photo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h5l2-2h8a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="3"/></svg>Teacher's photos</a>`
+       :`<span class="clink off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h5l2-2h8a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="3"/></svg>No photoshoot folder</span>`}
+     ${c.card?`<a class="clink" target="_blank" rel="noopener" href="${esc(c.card)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M4 15l4-4 4 4 3-3 5 5"/><circle cx="9" cy="9" r="1.5"/></svg>Asset we shared &amp; got feedback on</a>`:''}
+   </div>
+  </div>`;
+}
+
+function render(){
+  const f=FILTERS.find(x=>x[0]===active)[2];
+  const list=D.cards.filter(f);
+  const groups=[['need','Needs revision'],['awaiting','Awaiting feedback'],['ok','Approved']];
+  let html='';
+  for(const [g,label] of groups){
+    const gl=list.filter(c=>stOf(c)===g);
+    if(!gl.length) continue;
+    html+=`<div class="secth"><h2>${label}</h2><span class="sub">${gl.length} teacher${gl.length>1?'s':''}</span></div>
+      <div class="grid">${gl.map(cardHTML).join('')}</div>`;
+  }
+  document.getElementById('sections').innerHTML=html;
+  document.getElementById('empty').classList.toggle('hidden', !!list.length);
+}
+document.getElementById('filters').innerHTML = FILTERS.map(([id,lab])=>{
+  const n=D.cards.filter(FILTERS.find(x=>x[0]===id)[2]).length;
+  return `<button class="fbtn" data-f="${id}" aria-pressed="${id===active}">${lab}<span class="c">${n}</span></button>`;
+}).join('');
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn'); if(!b) return;
+  active=b.dataset.f;
+  document.querySelectorAll('.fbtn').forEach(x=>x.setAttribute('aria-pressed', x.dataset.f===active));
+  render();
+});
+render();
+</script>
+</body>
+</html>
