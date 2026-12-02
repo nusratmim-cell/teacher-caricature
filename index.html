@@ -185,11 +185,72 @@ h1.title{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-heig
 .empty{color:var(--ink-3);font-size:14px;padding:30px 0}
 footer{color:var(--ink-3);font-size:12.5px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:10px}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.face{width:64px;height:64px}}
+
+/* ---------- TABS ---------- */
+:root{--tabh:52px}
+.tabbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px)}
+.tabbar .wrap{display:flex;gap:6px;align-items:center;padding-block:8px}
+.tabbar .brand{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--navy);margin-right:auto;
+  display:flex;align-items:center;gap:8px}
+.tabbar .brand .sq{width:22px;height:22px;border-radius:6px;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-size:12px}
+.tab{font-family:var(--ui);font-weight:700;font-size:13.5px;cursor:pointer;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink-2);border-radius:999px;padding:8px 16px}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+#panel-overview .hero{margin-top:0;padding-top:28px}
+.filterbar{top:calc(env(safe-area-inset-top,0px) + var(--tabh))!important}
+
+/* ---------- GUIDELINE ---------- */
+.gl{padding:22px 0 60px}
+.glhead h2{font-family:var(--disp);font-weight:800;font-size:clamp(22px,4vw,30px)}
+.glhead p{color:var(--ink-2);font-size:14px;max-width:62ch;margin:6px 0 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:16px 0 22px}
+.rule{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:12px 14px}
+.rule.mag{border-left-color:var(--magenta)}
+.rule .rt{font-weight:800;font-size:13px;color:var(--ink);display:flex;gap:8px;align-items:center}
+.rule .rt .em{font-size:16px}
+.rule p{margin:5px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.gtbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper);-webkit-overflow-scrolling:touch}
+table.gl-t{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+table.gl-t th,table.gl-t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.gl-t thead th{background:var(--sunken);color:var(--ink-3);font-weight:700;font-size:11px;
+  letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;position:sticky;top:0}
+table.gl-t tbody tr:last-child td{border-bottom:none}
+.gt-tc{display:flex;gap:9px;align-items:flex-start;min-width:150px}
+.gt-face{width:46px;height:46px;border-radius:9px;object-fit:cover;object-position:50% 20%;
+  background:#111;border:1px solid var(--line);flex:none}
+.gt-tc .gn{font-family:var(--disp);font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.15}
+.gt-tc .gs{font-family:var(--bn);font-size:11.5px;color:var(--navy);font-weight:600}
+.gt-tc .gk{font-family:var(--bn);font-size:11.5px;color:var(--ink-3)}
+.ins{font-size:12.5px;color:var(--ink);line-height:1.42;max-width:34ch}
+.ins.keep{color:var(--ink-3)}
+.idea{font-size:12px;color:var(--magenta);margin-top:5px;line-height:1.42;max-width:34ch}
+.idea b{color:var(--magenta)}
+.gstat{display:inline-block;font-weight:800;font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.gstat.mot{background:var(--warn-bg);color:var(--warn)}
+.gstat.chg{background:var(--update-bg);color:var(--update)}
+.gstat.blk{background:var(--navy-soft);color:var(--navy)}
+.alinks{display:flex;gap:5px;flex-wrap:wrap;min-width:92px}
+.alink{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:11px;
+  color:var(--navy);background:var(--sunken);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
+.alink.off{opacity:.38;pointer-events:none}
+.glnote{font-size:11.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
 </style>
 </head>
 <body>
 
 
+<div class="tabbar">
+ <div class="wrap">
+  <span class="brand"><span class="sq">S</span>Teacher Wrap 2026</span>
+  <button class="tab" id="tab-ov" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
+  <button class="tab" id="tab-gl" role="tab" aria-selected="false" aria-controls="panel-guideline">Guideline</button>
+ </div>
+</div>
+
+<div id="panel-overview">
 <div class="hero">
  <div class="wrap">
   <span class="eyebrow"><b>SHIKHO</b> · YEAR-END WRAP</span>
@@ -256,6 +317,29 @@ footer{color:var(--ink-3);font-size:12.5px;padding:26px 0 40px;border-top:1px so
 </div>
 
 <div class="wrap"><footer>Built from <b>“Year End Wrap – Teacher Deck Feedback”</b> + the teacher-cards asset set. 28 teachers · generated for the Shikho production team. New text is reproduced verbatim from the teacher feedback.</footer></div>
+</div><!-- /panel-overview -->
+
+<div id="panel-guideline" hidden>
+ <div class="wrap gl">
+  <div class="glhead">
+   <h2>Caricature Guideline — for Brand</h2>
+   <p>Rebuild all 28 caricatures in one consistent style. The globals below are fixed. Per teacher, follow the instruction and — where it helps — the engagement idea tied to their title &amp; quote.</p>
+  </div>
+  <div class="rules">
+   <div class="rule mag"><div class="rt"><span class="em">👕</span>Wear the Shikho t-shirt</div><p>Every teacher wears the black Shikho tee, logo on the chest. Same tee across the whole set.</p></div>
+   <div class="rule"><div class="rt"><span class="em">🧑</span>Keep the real face</div><p>Match the teacher's actual photo. Don't change the face — restyle only, never the likeness.</p></div>
+   <div class="rule"><div class="rt"><span class="em">🎭</span>Pose &amp; props = fun</div><p>Change the pose/props to fit the title &amp; quote. Half-body, on a transparent background (stage is added in-app).</p></div>
+   <div class="rule"><div class="rt"><span class="em">📦</span>3 separate pieces</div><p>Deliver caricature + title + quote as separate transparent assets. Current ones are linked in Assets.</p></div>
+  </div>
+  <div class="gtbl-scroll">
+   <table class="gl-t">
+    <thead><tr><th>Teacher</th><th>Current</th><th>Instruction &amp; idea</th><th>Assets</th></tr></thead>
+    <tbody id="gl-rows"></tbody>
+   </table>
+  </div>
+  <p class="glnote"><b>মোটামুটি</b> = current caricature is passable — keep the face, just restyle to match the set and add the Shikho tee. <b>Change</b> = follow the written instruction. Ideas are optional suggestions to make the pose match each teacher's title/quote.</p>
+ </div>
+</div>
 
 <script id="data" type="application/json">{"cards": [{"slug": "masud-javed-jimi", "name": "Masud Javed Jimi", "subject": "পদার্থবিজ্ঞান · Physics", "nick": "JJ ভাই", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1ROYa-uxOHb_K0kLgG6Cl2ToIM-KIL2vr", "card": "https://drive.google.com/drive/folders/1z8v3rHkCOaJPUKjuxENNP0tOFkhHCBmX", "illu": {"status": "update", "action": "Change the caricature. Teacher shared two sample images (both from Shikho Universe) — it can also be a different image, not only those two.", "old": "", "new": "", "ref_label": "Teacher sample photos", "ref_url": "https://drive.google.com/drive/folders/1Q5wr0O356Dv1jPAy4OJGGIo5xP4RSkw8?usp=drive_link"}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Replace the quote.", "old": "বাচ্চালোগ!! Love you ALL, my Dear Kiddos", "new": "Love you ALL, my Dear Kiddos.. may Allah bless us All", "ref_label": "", "ref_url": ""}}, {"slug": "mohammad-emaz-uddin", "name": "Mohammad Emaz Uddin", "subject": "পদার্থবিজ্ঞান · Physics", "nick": "পদার্থ বাবু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1z6BrXiCWkQ2TJbKqIaVDIrBzK0Jy6sYR", "card": "https://drive.google.com/drive/folders/1OKlzCqNvtydlfxUykQM2rSab5NRcgLIy", "illu": {"status": "update", "action": "Face has become a bit too big and long, and the body a bit too thin. Balance the two if possible. If it can't be done, teacher says no problem.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Try something a little different. The red font/style on the yellow background looks out of place and not smooth. Adjust the colours if possible.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "shaown-reza", "name": "Shaown Reza", "subject": "রসায়ন · Chemistry", "nick": "Boss of Chemistry", "remark": "Blocker: need specifics from the teacher before redraw.", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1uMa8P8VFlunSNRpKWZ9Ke5b51-HSm3Iu", "card": "https://drive.google.com/drive/folders/1VmApeDqikpt-gvmj4bDcvUL0uTpjoIL_", "illu": {"status": "update", "action": "Caricature needs to be redone. Teacher only said “This is not right!” — ASK THE TEACHER what exactly to change before redrawing.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "sourav-saha", "name": "Sourav Saha", "subject": "গণিত · Math", "nick": "SV", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/12XccXVi_UlNpmKdJ4dIfhGtto7Ny3euA", "card": "https://drive.google.com/drive/folders/1vkyZsWCKGecTQmHGDhkgeNEEW0GZkud5", "illu": {"status": "update", "action": "Everything is fine. It would be better if the cartoon looked a little nicer / cleaner.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-abu-nayeem", "name": "Md. Abu Nayeem", "subject": "গণিত · Math", "nick": "চাচ্চু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1kuL9gnQjGo8-ubT8M8wVm-s1_tY0iWzl", "card": "https://drive.google.com/drive/folders/1poEb5Z5U4-8mw-0etHcAPbnaM8yb1CBp", "illu": {"status": "update", "action": "The caricature looks like Touhid sir (Dr. Mohammad Bin Touhid), not him. Redraw so it looks like Abu Nayeem.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Shorten the quote.", "old": "চাচ্চু, তুমি প্রতিদিনের কাজ প্রতিদিন শেষ করো, দেখবে তোমার লাইফ সেট!", "new": "প্রতিদিনের কাজ প্রতিদিন শেষ", "ref_label": "", "ref_url": ""}}, {"slug": "adnan-shahed-arnob", "name": "Adnan Shahed Arnob", "subject": "গণিত · Math", "nick": "#ABC! ভাইয়া!", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1LztV-s2_nC29sdiqS3veM4b2bPXeUVYn", "card": "https://drive.google.com/drive/folders/1xvQevbV2LRD_b7ZLCUBMetWOszIktkTR", "illu": {"status": "update", "action": "Add a smartwatch with a WHITE strap on his wrist. Nothing else changes.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "dr-tanzim-ahmed-ontor", "name": "Dr. Tanzim Ahmed Ontor", "subject": "জীববিজ্ঞান · Biology", "nick": "Fearless Leader", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1xbkDUnjeQSmBK9mdh7GYu9g_qug-Icw0", "card": "https://drive.google.com/drive/folders/12GsBslkXMcxu3ECN3ONzuGSxV-vP5DWK", "illu": {"status": "update", "action": "Redraw the caricature using the image the teacher shared.", "old": "", "new": "", "ref_label": "Teacher reference image", "ref_url": "https://drive.google.com/file/d/1NPox37r-5k5n-841duWKk6k-0hCNZzbc/view?usp=drive_link"}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Replace the quote.", "old": "My Dear Fearless Fighter, Start like a champion, finish like a winner.", "new": "My dear fearless fighters,\nLet’s finish like a winner", "ref_label": "", "ref_url": ""}}, {"slug": "dr-mohammad-bin-touhid", "name": "Dr. Mohammad Bin Touhid", "subject": "জীববিজ্ঞান · Biology", "nick": "Bio king", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1XM4j3lK1PIb507y-PCTPT1gsYWJBN-BV", "card": "https://drive.google.com/drive/folders/1ZSXC4eiA6CEcIHXEY_xCGt-ynBfnh_Gb", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Teacher doesn’t like “Bio king”. Change the title.", "old": "Bio king", "new": "The Big Brain Theory  (or just “The Big Brain”)", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "diba-chowdhury", "name": "Diba Chowdhury", "subject": "ইংরেজী · English", "nick": "Pookie Apu", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1XgDz3K4D5U0Pz0-Glxv-djRgGUS7Jehr", "card": "https://drive.google.com/drive/folders/1ykmV78fxZ1dxt8C4XcbkTrFPiq50yfk0", "illu": {"status": "update", "action": "The caricature doesn’t look like her. She also wears sleeves on her arms — add sleeves.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Add a bow 🎀 behind the title. Teacher says the current one looks very common.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Add an exclamation mark at the end.", "old": "English অনেক Cute", "new": "English অনেক Cute! 💜", "ref_label": "", "ref_url": ""}}, {"slug": "ahnaf-amir-aunabil", "name": "Ahnaf Amir Aunabil", "subject": "ইংরেজী · English", "nick": "The English Magician", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1iQ51zm6JVXbIeRjo7Yr-ZBI0r6dvDK48", "card": "https://drive.google.com/drive/folders/1TIHLVUsk2ApnnuLJFh0UfH2HQeOY-6fc", "illu": {"status": "update", "action": "Make the caricature slimmer. The face looks like a Fazli mango — slim the face down a bit.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "hironmoy-bowali", "name": "Hironmoy Bowali", "subject": "বাংলা · Bangla", "nick": "হিরণ্ময় দাদা", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1F9n7ZaETgDXbtMFV2a4CkedB5HVXSB9X", "card": "https://drive.google.com/drive/folders/1uD2-j0KKp-x20zeZL0Qy8M0ZLvVTFPb_", "illu": {"status": "update", "action": "Hironmoy Dada can’t be recognised — it looks like someone else. The face needs more changes.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Change the title.", "old": "হিরণ্ময় দাদা", "new": "বাংলা বিশারদ", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Same words, but start a new line after “ছন্দে” and add “।” at the end.", "old": "সহজ কথায়, সহজ ছন্দে বাংলা শেখো আনন্দে", "new": "সহজ কথায়, সহজ ছন্দে\nবাংলা শেখো আনন্দে।", "ref_label": "", "ref_url": ""}}, {"slug": "sajib-sikder", "name": "Sajib Sikder", "subject": "বাংলা · Bangla", "nick": "শিকদার সাহেব", "remark": "The spelling fix is on the TITLE, not the quote.", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1tJXj26xuyYwR0NtheKmVtoFg27fBvMP_", "card": "https://drive.google.com/drive/folders/1rbBBpm2KdCN9EyefUpjsYlc2uy8eLsbk", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Fix the spelling in the title.", "old": "শিকদার সাহেব", "new": "সিকদার সাহেব", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "kamrul-hasan-shahedin", "name": "Kamrul Hasan Shahedin", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "সরল কথক শাহিদিন", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1c8FUyoYsBJ_wnmS1MBCDxIYO1jK0ZREd", "card": "https://drive.google.com/drive/folders/1Y8RFyd209M3wB35GDBVVuSkRtfXXW0KN", "illu": {"status": "update", "action": "Teacher called it a terrible picture — he is drawn too fat. Make him slimmer.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "raihan-a-r-khan", "name": "Raihan A. R Khan", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "গুরু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/13_rfi69-qjKZH3e2kAAczR8vPbPB7f_m", "card": "https://drive.google.com/drive/folders/1jUebResxGHl8FeNyprbfN4cI0WwhGQX3", "illu": {"status": "update", "action": "Make him a little slimmer and add one BLACK smartwatch on his wrist.", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-sayedur-rahman", "name": "Md. Sayedur Rahman", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "সিভিক্স মাস্টার সাইদুর", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1UuUKSvpMQTwOAtIZlvepkVZ7BPzAnYD-", "card": "https://drive.google.com/drive/folders/1nKIwOUR25eG8UDUtGmjOugFsUa8-p9V1", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Use “বস” instead of “মাস্টার” if possible.", "old": "সিভিক্স মাস্টার সাইদুর", "new": "সিভিক্স বস সাইদুর", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "tasmia-ferdous-tithlee", "name": "Tasmia Ferdous Tithlee", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "লজিক্যাল কুইন", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1HXIpGEhZ5quJa2B0YkRp5hoIWu4KNNNL", "card": "https://drive.google.com/drive/folders/1Jfer_TqAF_ZegtWzTG8KcgOmfeNejkUT", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Replace the quote.", "old": "যুক্তি যখন সহজ ভাষায় কথা বলে", "new": "যার যুক্তি যত জোরালো, বছরের শেষে তার ‘এক্সকিউজ’ ততই নিখুঁত!", "ref_label": "", "ref_url": ""}}, {"slug": "mushfika-alam-moumita", "name": "Mushfika Alam Moumita", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "—", "remark": "Only the illustration exists in her card folder — title & quote to be produced from scratch.", "hasTitle": false, "hasQuote": false, "photo": "https://drive.google.com/drive/folders/1ec9BPilTd7tLDB8nRmf56FAAiS6KlUD0", "card": "https://drive.google.com/drive/folders/1yC7oSjcfAbK0pdybTUhVqD3FyCpDcxfa", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "update", "action": "Title not made yet. Create it.", "old": "", "new": "মৌমিতা আপু", "ref_label": "", "ref_url": ""}, "quote": {"status": "update", "action": "Quote not made yet. Create it.", "old": "", "new": "গল্পে, গানে ও ছন্দে সমাজ ও বিশ্বকে চিনি।", "ref_label": "", "ref_url": ""}}, {"slug": "md-sazzad-hossain", "name": "MD. Sazzad Hossain", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "সমাজবিজ্ঞানের জাদুকর", "remark": "No feedback received yet — this teacher was not on the review sheet. Confirm status with the teacher.", "hasTitle": true, "hasQuote": true, "photo": "", "card": "https://drive.google.com/drive/folders/19jaLoQq0zx41ZqAiI4yIDirEwUMZ9v7j", "illu": {"status": "none", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "none", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "none", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "shariful-islam-shuvo", "name": "Shariful Islam Shuvo", "subject": "পদার্থবিজ্ঞান · Physics", "nick": "Magician of Physics", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1qcu5oQgRpLEGQel1pen77gTsZ3vXpSuH", "card": "https://drive.google.com/drive/folders/19OMaAFFtQNcIrazO5ic79uXBIMn4mtT_", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "shakhawat-hossain-shovon", "name": "Shakhawat Hossain Shovon", "subject": "রসায়ন · Chemistry", "nick": "ছোট্ট দাদু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1qrBDLFm8pojE_vrWA1zko2wxmxN8vRII", "card": "https://drive.google.com/drive/folders/19jVeh541Qb6t1W3CJVV_mSC-8Zo7toyB", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-sabbir-hossain-shisir", "name": "Md. Sabbir Hossain Shisir", "subject": "রসায়ন · Chemistry", "nick": "তান্ত্রিক", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1ZAW9Riiw2uQCmbBtxLTbOExnqu_G3Cd7", "card": "https://drive.google.com/drive/folders/1nd8qB0OxEWklsE8Zm1BufoMoUP4RsqVS", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-enamul-islam-rehan", "name": "Md. Enamul Islam Rehan", "subject": "গণিত · Math", "nick": "তাল ভাইয়া", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1x4V5xtJXP7wnFpZqB5s9mFM-qUitd4TB", "card": "https://drive.google.com/drive/folders/1fzbwTreKu8bcEyoP0nCswzL8x1huru1w", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-iqbal-hossain-imon", "name": "Md. Iqbal Hossain Imon", "subject": "গণিত · Math", "nick": "দাদু", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1ksM1gLyXa_7bfExl-xMrDqBM-Prezw-b", "card": "https://drive.google.com/drive/folders/1--iDW48y9u4x1H9cXLm-VqL1EgCWiIPT", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "dr-mushfique-sadid-prappo", "name": "Dr. Mushfique Sadid Prappo", "subject": "জীববিজ্ঞান · Biology", "nick": "Science Buddy", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1RC6meMo6NqkxYD1fbDUp8TbPD3_cINdN", "card": "https://drive.google.com/drive/folders/1XyYnfJU-Ejfvrebeh29f4AaK0zRgsV90", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "tashrick-nihal-yusha", "name": "Tashrick Nihal Yusha", "subject": "জীববিজ্ঞান · Biology", "nick": "Yusha Explains!", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/14dpMi6ztgcxnhRKiAQIVsR3POz0KRvo8", "card": "https://drive.google.com/drive/folders/1jUrQrWPpcxxDj106BbX7P3fQJG9GeePd", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "md-ruman-khandoker", "name": "Md. Ruman Khandoker", "subject": "তথ্য ও যোগাযোগ প্রযুক্তি · ICT", "nick": "ICT Boss", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1UqKqueSo7yNNr4mde8Flt2qjOxSuva86", "card": "https://drive.google.com/drive/folders/1rGDNLXJ0hS-qnkSu4UJlBDwYJVuq9TRU", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "nazmul-arefin", "name": "Nazmul Arefin", "subject": "ইংরেজী · English", "nick": "The English Maestro", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1GaLi1y7NmlML_hcDO1I4Ah-aTiSzufz_", "card": "https://drive.google.com/drive/folders/1t_YXcFN3VD8LoCRHtaTo2a-E70iUSMyB", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}, {"slug": "mobin-mozumder", "name": "Mobin Mozumder", "subject": "বাংলাদেশ ও বিশ্ব পরিচয় · BGS", "nick": "কনসেপ্ট কিং মবিন", "remark": "", "hasTitle": true, "hasQuote": true, "photo": "https://drive.google.com/drive/folders/1SbU4RrYDZbsfsWJCnrh72ATSDk73rAn9", "card": "https://drive.google.com/drive/folders/14SB7x-bG8jlac0_FC99Cty5LmubgiKbD", "illu": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "title": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}, "quote": {"status": "ok", "action": "", "old": "", "new": "", "ref_label": "", "ref_url": ""}}], "counts": {"total": 28, "need": 17, "good": 10, "awaiting": 1, "illu": 12, "title": 7, "quote": 7}, "links": {"raw": "https://drive.google.com/drive/folders/1Uif6qutCO-hlZtDFx5WW-8IOV_vjk6sX?usp=sharing", "sample": "https://drive.google.com/drive/folders/1Q5wr0O356Dv1jPAy4OJGGIo5xP4RSkw8?usp=drive_link", "cards": "https://drive.google.com/drive/folders/1nlFO0WfHxHpVuYsXsDDxRWv-KpD-x25V?usp=sharing", "sheet": "https://docs.google.com/spreadsheets/d/1pml7fH0Y7DCRGej8XSJ4LMA-68nfG29QChyGxcn7KZw/edit?gid=1001#gid=1001", "proto": "https://shikho-wrap-2026-prototype.vercel.app/"}}</script>
 <script>
@@ -385,6 +469,74 @@ document.getElementById('filters').addEventListener('click',e=>{
   render();
 });
 render();
+
+/* ---------- GUIDELINE TAB ---------- */
+const IDEAS = {
+ "shariful-islam-shuvo":"“Magician of Physics” — wizard hat + wand, little physics sparks flying.",
+ "masud-javed-jimi":"“Love you all, kiddos” — warm open-arms pose, a few floating hearts.",
+ "mohammad-emaz-uddin":"“পদার্থ বাবু” — professor stance with chalk and a floating atom.",
+ "shaown-reza":"“Boss of Chemistry” — confident arms-crossed boss pose, flask in hand.",
+ "shakhawat-hossain-shovon":"“ছোট্ট দাদু” — cute grandpa smile, round glasses, holding a flask.",
+ "md-sabbir-hossain-shisir":"“তান্ত্রিক” — playful ‘mystic’ holding a glowing potion flask.",
+ "md-enamul-islam-rehan":"“তাল ভাইয়া” — headphones + music beats, dropping a beat.",
+ "sourav-saha":"Clean, friendly thumbs-up — just a crisper, nicer draw.",
+ "md-abu-nayeem":"“চাচ্চু” — friendly uncle giving a gentle advice finger-wag.",
+ "md-iqbal-hossain-imon":"“দাদু” — wise grandpa with a pointer and small chalkboard.",
+ "adnan-shahed-arnob":"“#ABC!” — cool pose showing the wrist (white watch), peace sign.",
+ "dr-tanzim-ahmed-ontor":"“Fearless Leader” — champion victory fists, ‘finish like a winner’.",
+ "dr-mohammad-bin-touhid":"“The Big Brain” — glowing brain above the head, pointing to it.",
+ "dr-mushfique-sadid-prappo":"“Science Buddy” — friendly wave with a floating DNA strand.",
+ "tashrick-nihal-yusha":"“Yusha Explains!” — mid-explanation, pointing at a floating diagram.",
+ "md-ruman-khandoker":"“ICT Boss” — confident with a laptop / code brackets.",
+ "diba-chowdhury":"“Pookie Apu” — cute wave with 💜 and a 🎀, sleeves on.",
+ "ahnaf-amir-aunabil":"“English Magician” — pulling ABC letters out of a magic hat.",
+ "nazmul-arefin":"“English Maestro” — conductor baton, letters as music notes.",
+ "hironmoy-bowali":"“বাংলা বিশারদ” — scholar with a book and pen, thoughtful look.",
+ "sajib-sikder":"“সিকদার সাহেব” — dignified ‘saheb’ pose holding a book.",
+ "kamrul-hasan-shahedin":"“সরল কথক” — storyteller gesture over an open book / globe.",
+ "raihan-a-r-khan":"“গুরু” — mentor pose, globe + black smartwatch on the wrist.",
+ "mobin-mozumder":"“কনসেপ্ট কিং” — small crown, holding a globe.",
+ "md-sayedur-rahman":"“সিভিক্স বস” — boss pose with a constitution book / scale.",
+ "tasmia-ferdous-tithlee":"“Logical Queen” — crown + a balance-scale of logic.",
+ "mushfika-alam-moumita":"“মৌমিতা আপু” — warm storyteller with music notes + globe.",
+ "md-sazzad-hossain":"“সমাজের জাদুকর” — a magician flourish over a little crowd.",
+};
+function glStatus(c){
+  if(c.illu.status==='none') return ['blk','No feedback'];
+  if(c.illu.status==='update') return ['chg','Change'];
+  return ['mot','মোটামুটি'];
+}
+function aLink(c,key,em,on){
+  return on!==false
+    ? `<a class="alink" target="_blank" rel="noopener" href="img/${c.slug}/${key}.png">${em}</a>`
+    : `<span class="alink off">${em}</span>`;
+}
+function glRow(c){
+  const [sc,sl]=glStatus(c);
+  const parts=c.subject.split('·'); const bn=parts[0].trim(); const en=(parts[1]||'').trim();
+  const ins = c.illu.status==='update' ? esc(c.illu.action)
+            : c.illu.status==='none' ? 'Confirm the look with the teacher, then restyle + add the Shikho tee.'
+            : 'Keep the face. Restyle to match the set and add the Shikho tee.';
+  const idea = IDEAS[c.slug] ? `<div class="idea"><b>Idea:</b> ${esc(IDEAS[c.slug])}</div>` : '';
+  return `<tr>
+    <td><div class="gt-tc"><img class="gt-face" loading="lazy" src="img/${c.slug}/teacher.png" alt="">
+      <div><div class="gn">${esc(c.name)}</div><div class="gs">${esc(bn)}${en?' · '+esc(en):''}</div>${c.nick&&c.nick!=='—'?`<div class="gk">“${esc(c.nick)}”</div>`:''}</div></div></td>
+    <td><span class="gstat ${sc}">${sl}</span></td>
+    <td><div class="ins ${c.illu.status==='ok'?'keep':''}">${ins}</div>${idea}</td>
+    <td><div class="alinks">${aLink(c,'teacher','🎨 Art')}${aLink(c,'title','⭐ Title',c.hasTitle)}${aLink(c,'quote','💬 Quote',c.hasQuote)}${c.card?`<a class="alink" target="_blank" rel="noopener" href="${esc(c.card)}">📁 Drive</a>`:''}</div></td>
+  </tr>`;
+}
+const glOrder={chg:0,blk:1,mot:2};
+const glList=[...D.cards].sort((a,b)=>glOrder[glStatus(a)[0]]-glOrder[glStatus(b)[0]]);
+document.getElementById('gl-rows').innerHTML=glList.map(glRow).join('');
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>{
+    const sel=x===t; x.setAttribute('aria-selected',sel);
+    document.getElementById(x.getAttribute('aria-controls')).hidden=!sel;
+  });
+  window.scrollTo(0,0);
+}));
 </script>
 </body>
 </html>
