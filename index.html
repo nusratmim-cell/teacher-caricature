@@ -213,7 +213,7 @@ footer{color:var(--ink-3);font-size:12.5px;padding:26px 0 40px;border-top:1px so
 .rule .rt .em{font-size:16px}
 .rule p{margin:5px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
 .gtbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper);-webkit-overflow-scrolling:touch}
-table.gl-t{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+table.gl-t{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
 table.gl-t th,table.gl-t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
 table.gl-t thead th{background:var(--sunken);color:var(--ink-3);font-weight:700;font-size:11px;
   letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;position:sticky;top:0}
@@ -237,6 +237,25 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
   color:var(--navy);background:var(--sunken);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
 .alink.off{opacity:.38;pointer-events:none}
 .glnote{font-size:11.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+td.pcell{min-width:170px;max-width:240px}
+td.tcell{min-width:140px;max-width:220px}
+.pchip{display:inline-block;font-weight:800;font-size:10.5px;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-bottom:5px}
+.pchip.redraw{background:var(--update-bg);color:var(--update)}
+.pchip.restyle{background:var(--warn-bg);color:var(--warn)}
+.pchip.hold{background:var(--navy-soft);color:var(--navy)}
+.pchip.keep{background:var(--ok-bg);color:var(--ok)}
+.pchip.change{background:var(--update-bg);color:var(--update)}
+.pchip.new{background:var(--magenta-soft);color:var(--magenta)}
+.pdash{color:var(--ink-3);font-weight:800}
+.pnote{font-size:11.5px;color:var(--ink-2);line-height:1.4}
+.ptext{font-family:var(--bn);font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:6px;padding:4px 7px;margin-top:3px;white-space:pre-line;display:inline-block}
+.pidea{font-size:11px;color:var(--magenta);margin-top:6px;line-height:1.38}
+.pidea b{color:var(--magenta)}
+.alinks{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.alink{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:13px;
+  background:var(--sunken);border:1px solid var(--line);border-radius:7px;padding:3px 7px;line-height:1}
+.alink.off{opacity:.35;pointer-events:none}
 </style>
 </head>
 <body>
@@ -321,7 +340,7 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
  <div class="wrap gl">
   <div class="glhead">
    <h2>Caricature Guideline — for Brand</h2>
-   <p>Rebuild all 28 caricatures in one consistent style. The globals below are fixed. Per teacher, follow the instruction and — where it helps — the engagement idea tied to their title &amp; quote.</p>
+   <p>For each teacher, the three columns show exactly what to do with the <b>caricature</b>, <b>title</b> and <b>quote</b>. The globals below apply to every caricature.</p>
   </div>
   <div class="rules">
    <div class="rule mag"><div class="rt"><span class="em">👕</span>Wear the Shikho t-shirt</div><p>Every teacher wears the black Shikho tee, logo on the chest. Same tee across the whole set.</p></div>
@@ -331,11 +350,11 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
   </div>
   <div class="gtbl-scroll">
    <table class="gl-t">
-    <thead><tr><th>Teacher</th><th>Current</th><th>Instruction &amp; idea</th><th>Assets</th></tr></thead>
+    <thead><tr><th>Teacher &amp; assets</th><th>🎨 Caricature</th><th>⭐ Title</th><th>💬 Quote</th></tr></thead>
     <tbody id="gl-rows"></tbody>
    </table>
   </div>
-  <p class="glnote"><b>Passable</b> = current caricature is fine — keep the face, just restyle to match the set and add the Shikho tee. <b>Needs fix</b> = follow the written instruction. Ideas are optional, to match the pose to each teacher's title &amp; quote.</p>
+  <p class="glnote"><b>Every caricature is remade.</b> Caricature → <b>Restyle</b> = keep the face, match the set + add Shikho tee · <b>Redraw</b> = also do the fix note. Title &amp; Quote → <b>Keep</b> = no change · <b>Change / New</b> = use the exact text shown. Asset links: 🎨 caricature · ⭐ title · 💬 quote · 📁 Drive.</p>
  </div>
 </div>
 
@@ -505,23 +524,35 @@ function glStatus(c){
   return ['mot','Passable'];
 }
 function aLink(c,key,em,on){
+  const lbl={teacher:'Caricature',title:'Title',quote:'Quote'}[key];
   return on!==false
-    ? `<a class="alink" target="_blank" rel="noopener" href="img/${c.slug}/${key}.png">${em}</a>`
-    : `<span class="alink off">${em}</span>`;
+    ? `<a class="alink" title="${lbl}" target="_blank" rel="noopener" href="img/${c.slug}/${key}.png">${em}</a>`
+    : `<span class="alink off" title="Not made yet">${em}</span>`;
+}
+const pChip=(cls,lab)=>`<span class="pchip ${cls}">${lab}</span>`;
+function illuCell(c){
+  const idea = IDEAS[c.slug] ? `<div class="pidea"><b>Idea:</b> ${esc(IDEAS[c.slug])}</div>` : '';
+  if(c.illu.status==='update') return `${pChip('redraw','Redraw')}<div class="pnote">${esc(c.illu.action)}</div>${idea}`;
+  if(c.illu.status==='none')   return `${pChip('hold','On hold')}<div class="pnote">No feedback — confirm the look with the teacher first.</div>`;
+  return `${pChip('restyle','Restyle')}<div class="pnote">Keep the face · match the set · add the Shikho tee.</div>${idea}`;
+}
+function txtCell(el){
+  if(el.status==='ok')   return pChip('keep','Keep');
+  if(el.status==='none') return `<span class="pdash">—</span>`;
+  const isNew = !el.old && !!el.new;
+  const chip = pChip(isNew?'new':'change', isNew?'New':'Change');
+  const body = el.new ? `<div class="ptext">${esc(el.new)}</div>` : `<div class="pnote">${esc(el.action)}</div>`;
+  return `${chip}${body}`;
 }
 function glRow(c){
-  const [sc,sl]=glStatus(c);
   const parts=c.subject.split('·'); const bn=parts[0].trim(); const en=(parts[1]||'').trim();
-  const ins = c.illu.status==='update' ? esc(c.illu.action)
-            : c.illu.status==='none' ? 'Confirm the look with the teacher, then restyle + add the Shikho tee.'
-            : 'Keep the face. Restyle to match the set and add the Shikho tee.';
-  const idea = IDEAS[c.slug] ? `<div class="idea"><b>Idea:</b> ${esc(IDEAS[c.slug])}</div>` : '';
+  const assets=`<div class="alinks">${aLink(c,'teacher','🎨')}${aLink(c,'title','⭐',c.hasTitle)}${aLink(c,'quote','💬',c.hasQuote)}${c.card?`<a class="alink" title="Drive folder" target="_blank" rel="noopener" href="${esc(c.card)}">📁</a>`:''}</div>`;
   return `<tr>
     <td><div class="gt-tc"><img class="gt-face" loading="lazy" src="img/${c.slug}/teacher.png" alt="">
-      <div><div class="gn">${esc(c.name)}</div><div class="gs">${esc(bn)}${en?' · '+esc(en):''}</div>${c.nick&&c.nick!=='—'?`<div class="gk">“${esc(c.nick)}”</div>`:''}</div></div></td>
-    <td><span class="gstat ${sc}">${sl}</span></td>
-    <td><div class="ins ${c.illu.status==='ok'?'keep':''}">${ins}</div>${idea}</td>
-    <td><div class="alinks">${aLink(c,'teacher','🎨 Art')}${aLink(c,'title','⭐ Title',c.hasTitle)}${aLink(c,'quote','💬 Quote',c.hasQuote)}${c.card?`<a class="alink" target="_blank" rel="noopener" href="${esc(c.card)}">📁 Drive</a>`:''}</div></td>
+      <div><div class="gn">${esc(c.name)}</div><div class="gs">${esc(bn)}${en?' · '+esc(en):''}</div>${assets}</div></div></td>
+    <td class="pcell">${illuCell(c)}</td>
+    <td class="tcell">${txtCell(c.title)}</td>
+    <td class="tcell">${txtCell(c.quote)}</td>
   </tr>`;
 }
 const glOrder={chg:0,blk:1,mot:2};
