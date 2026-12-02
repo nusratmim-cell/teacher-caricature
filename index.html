@@ -255,7 +255,7 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
  <div class="wrap">
   <span class="eyebrow"><b>SHIKHO</b> · YEAR-END WRAP</span>
   <h1 class="title">Teacher Wrap — Revision Board</h1>
-  <p class="lede">Every teacher's card has three pieces: a <b>caricature</b>, a comic <b>title</b> and a <b>quote bubble</b>. Teachers reviewed them and sent feedback. This board turns that feedback into a clear, per-teacher checklist so the illustration &amp; design team knows exactly what to change — and what's already approved.</p>
+  <p class="lede">Three pieces per teacher — <b>caricature</b>, <b>title</b>, <b>quote</b>. Teachers sent feedback; this board turns it into a per-teacher checklist of what to fix.</p>
  </div>
 </div>
 
@@ -264,8 +264,8 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
   <div class="phone"><img src="assets/final-screen.png" alt="Final wrap screen: stage with curtains, teacher name, comic title, quote bubble and caricature"></div>
   <div class="ctx">
    <div class="ceyebrow">What we're building</div>
-   <h2>The three pieces land here — the student's wrap screen</h2>
-   <p>In the wrap, each student gets a stage-reveal screen for the teacher whose class they attended the most. The <b>caricature</b>, the comic <b>title</b> and the <b>quote bubble</b> you fix on the cards below are composed together into this one screen — so the look, crop and style of each piece has to work in this layout.</p>
+   <h2>Where the pieces land</h2>
+   <p>Each student gets this stage-reveal screen for their most-attended teacher. The caricature, title and quote are composed into this one layout.</p>
    <div class="map">
     <span class="mchip"><span class="em">⭐</span> Title → the starburst</span>
     <span class="mchip"><span class="em">💬</span> Quote → the speech bubble</span>
@@ -290,11 +290,9 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
   <div class="howto">
    <h3>How to use this board</h3>
    <ol>
-    <li>Filter to a job type with the sticky bar below — <code>Illustration</code>, <code>Title</code> or <code>Quote</code>.</li>
-    <li>On each card, a <span class="pill update"><span class="dot"></span>REDO</span> piece needs work; <span class="pill ok">✓ OK</span> is approved — <b>don't touch approved pieces</b>.</li>
-    <li>For text changes, keep the <b>exact</b> new wording shown (punctuation, line breaks and emoji included). Match the comic style of the existing pieces.</li>
-    <li>Each card links to <b>that teacher's own photoshoot folder</b> and the <b>asset we shared &amp; got feedback on</b> — open those for reference while redrawing.</li>
-    <li><b>Mushfika</b> needs a title &amp; quote built from scratch; <b>Shaown</b> is blocked pending teacher detail; <b>Sazzad</b> has no feedback yet.</li>
+    <li>Filter by job type below. <span class="pill update"><span class="dot"></span>REDO</span> = needs work · <span class="pill ok">✓ OK</span> = approved, don't touch.</li>
+    <li>For text, keep the <b>exact</b> new wording (punctuation, line breaks, emoji) and match the existing comic style.</li>
+    <li>Each card links the teacher's photos &amp; the asset we got feedback on. Edge cases: Mushfika (new title+quote), Shaown (blocked), Sazzad (no feedback).</li>
    </ol>
    <div class="legend">
     <span class="pill update"><span class="dot"></span>NEEDS REDO</span>
@@ -316,7 +314,7 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
  </div>
 </div>
 
-<div class="wrap"><footer>Built from <b>“Year End Wrap – Teacher Deck Feedback”</b> + the teacher-cards asset set. 28 teachers · generated for the Shikho production team. New text is reproduced verbatim from the teacher feedback.</footer></div>
+<div class="wrap"><footer>Built from the Teacher Deck Feedback sheet + teacher-cards assets · 28 teachers. New text reproduced verbatim.</footer></div>
 </div><!-- /panel-overview -->
 
 <div id="panel-guideline" hidden>
@@ -337,7 +335,7 @@ table.gl-t tbody tr:last-child td{border-bottom:none}
     <tbody id="gl-rows"></tbody>
    </table>
   </div>
-  <p class="glnote"><b>মোটামুটি</b> = current caricature is passable — keep the face, just restyle to match the set and add the Shikho tee. <b>Change</b> = follow the written instruction. Ideas are optional suggestions to make the pose match each teacher's title/quote.</p>
+  <p class="glnote"><b>Passable</b> = current caricature is fine — keep the face, just restyle to match the set and add the Shikho tee. <b>Needs fix</b> = follow the written instruction. Ideas are optional, to match the pose to each teacher's title &amp; quote.</p>
  </div>
 </div>
 
@@ -503,8 +501,8 @@ const IDEAS = {
 };
 function glStatus(c){
   if(c.illu.status==='none') return ['blk','No feedback'];
-  if(c.illu.status==='update') return ['chg','Change'];
-  return ['mot','মোটামুটি'];
+  if(c.illu.status==='update') return ['chg','Needs fix'];
+  return ['mot','Passable'];
 }
 function aLink(c,key,em,on){
   return on!==false
