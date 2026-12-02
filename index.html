@@ -252,6 +252,11 @@ td.tcell{min-width:140px;max-width:220px}
   border-radius:6px;padding:4px 7px;margin-top:3px;white-space:pre-line;display:inline-block}
 .pidea{font-size:11px;color:var(--magenta);margin-top:6px;line-height:1.38}
 .pidea b{color:var(--magenta)}
+.pref{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:700;font-size:11px;
+  color:#fff;background:var(--magenta);border-radius:7px;padding:4px 9px;margin-top:6px}
+.htype{display:block;font-weight:800;font-size:9.5px;letter-spacing:.03em;margin-top:3px;text-transform:none}
+.htype.design{color:var(--magenta)}
+.htype.copy{color:var(--navy)}
 .alinks{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
 .alink{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:13px;
   background:var(--sunken);border:1px solid var(--line);border-radius:7px;padding:3px 7px;line-height:1}
@@ -350,7 +355,7 @@ td.tcell{min-width:140px;max-width:220px}
   </div>
   <div class="gtbl-scroll">
    <table class="gl-t">
-    <thead><tr><th>Teacher &amp; assets</th><th>🎨 Caricature</th><th>⭐ Title</th><th>💬 Quote</th></tr></thead>
+    <thead><tr><th>Teacher &amp; assets</th><th>🎨 Caricature<span class="htype design">Design change</span></th><th>⭐ Title<span class="htype copy">Copy change</span></th><th>💬 Quote<span class="htype copy">Copy change</span></th></tr></thead>
     <tbody id="gl-rows"></tbody>
    </table>
   </div>
@@ -532,7 +537,8 @@ function aLink(c,key,em,on){
 const pChip=(cls,lab)=>`<span class="pchip ${cls}">${lab}</span>`;
 function illuCell(c){
   const idea = IDEAS[c.slug] ? `<div class="pidea"><b>Idea:</b> ${esc(IDEAS[c.slug])}</div>` : '';
-  if(c.illu.status==='update') return `${pChip('redraw','Redraw')}<div class="pnote">${esc(c.illu.action)}</div>${idea}`;
+  const ref = c.illu.ref_url ? `<div><a class="pref" target="_blank" rel="noopener" href="${esc(c.illu.ref_url)}">📎 ${esc(c.illu.ref_label||'Teacher reference')}</a></div>` : '';
+  if(c.illu.status==='update') return `${pChip('redraw','Redraw')}<div class="pnote">${esc(c.illu.action)}</div>${ref}${idea}`;
   if(c.illu.status==='none')   return `${pChip('hold','On hold')}<div class="pnote">No feedback — confirm the look with the teacher first.</div>`;
   return `${pChip('restyle','Restyle')}<div class="pnote">Keep the face · match the set · add the Shikho tee.</div>${idea}`;
 }
